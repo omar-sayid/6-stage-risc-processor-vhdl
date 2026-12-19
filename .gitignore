@@ -1,0 +1,13 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# VHDL / Simulation artifacts
+*.cf
+*.o
+*.vcd
+*.ghw
+*.wlf
+transcript
+work/

@@ -1,6 +1,6 @@
 # 6-Stage Pipelined 32-Bit RISC Processor (VHDL)
 
-A **32-bit Von Neumann (Unified Memory) 6-stage pipelined RISC CPU** implemented in VHDL-93/2008 with a custom two-pass Python assembler, ModelSim simulation testbench, and Intel Quartus Prime (Cyclone V) synthesis projects.
+A **32-bit Von Neumann (Unified Memory) 6-stage pipelined RISC CPU** implemented in VHDL-93/2008 with a custom two-pass Python assembler, ModelSim simulation testbench, and CPU schematic diagram.
 
 Developed for **CMPS 301 — Computer Architecture** by **Team 10**.
 
@@ -38,7 +38,7 @@ Developed for **CMPS 301 — Computer Architecture** by **Team 10**.
   - `swap_fsm.vhd`: Executes `SWAP Rdst, Rsrc2` across two WB cycles over a single-write-port register file
   - `software_int_fsm.vhd`: Handles `INT 0/1` (pushes `PC(27:0) & CCR`, fetches ISR vector)
   - `external_interrupt_fsm.vhd`: Drains the pipeline, saves `PC(27:0) & CCR` on stack, and jumps to `M[1]`
-  - `clock_control.vhd`: Glitch-free falling-edge clock gating for `HLT` (uses Cyclone V `altclkctrl` for Quartus synthesis and behavioral gating for simulation)
+  - `clock_control.vhd`: Glitch-free falling-edge clock gating for `HLT` (behavioral gating for simulation, with commented Cyclone V `altclkctrl` directives for Quartus synthesis)
 
 ---
 
@@ -55,6 +55,12 @@ Developed for **CMPS 301 — Computer Architecture** by **Team 10**.
 | **Memory & Stack** | `LDM Rdst, imm`, `LDD Rdst, off(Rsrc1)`, `STD Rsrc1, off(Rsrc2)`, `PUSH Rsrc1`, `POP Rdst` |
 | **Branches & Calls** | `JZ imm`, `JN imm`, `JC imm`, `JMP imm`, `CALL imm`, `RET` |
 | **Interrupts** | `INT 0\|1`, `RTI` |
+
+---
+
+## CPU Schematic
+
+![CPU Schematic (Phase 1)](./CPU%20Schematic_Phase1.drawio.svg)
 
 ---
 
@@ -78,15 +84,10 @@ Developed for **CMPS 301 — Computer Architecture** by **Team 10**.
 ├── simulation/
 │   ├── tb.vhd                          # VHDL-2008 testbench
 │   ├── compile.do / wave.do / run.do   # ModelSim compile & run scripts
-│   └── *.asm / *.mem / *.lst / *.do    # Test suites (OneOperand, TwoOperand, Memory,
-│                                       # Branch, BranchPrediction, test3, test4)
-├── quartus/                            # Quartus Prime project (Dynamic Branch Prediction)
-├── quartus_static/                     # Quartus Prime project (Static Branch Prediction)
-├── Design Changes Report.pdf           # Architecture & design changes documentation
-├── Pipeline Hazards Report.pdf         # Pipeline hazards analysis report
-├── Quartus Flow Summary Dynamic.png    # Quartus compilation summary (Dynamic BP)
-├── Quartus Flow Summary Static.png     # Quartus compilation summary (Static BP)
-└── Team_10.txt                         # Team roster
+│   └── *.asm / *.asm.txt / *.mem /     # Test suites (OneOperand, TwoOperand, Memory,
+│       *.lst / *.do                    # Branch, BranchPrediction, test3, test4)
+├── CPU Schematic_Phase1.drawio.svg     # CPU schematic diagram (editable in draw.io)
+└── README.md
 ```
 
 ---
@@ -101,10 +102,10 @@ From the repository root:
 python assembler/assembler.py simulation/OneOperand.asm -o simulation/OneOperand.mem --hex --lst simulation/OneOperand.lst
 ```
 
-Optional Quartus `.mif` generation:
+Optional `.mif` generation (`--mif`):
 
 ```bash
-python assembler/assembler.py program.asm -o simulation/program.mem --mif quartus/program.mif --hex
+python assembler/assembler.py simulation/OneOperand.asm -o simulation/OneOperand.mem --mif simulation/OneOperand.mif --hex
 ```
 
 ### 2. Run Simulation in ModelSim / Questa
@@ -132,11 +133,6 @@ Or run any custom `.mem` file directly:
 ```tcl
 do simulation/run.do simulation/my_test.mem 00000005
 ```
-
-### 3. FPGA Synthesis (Intel Quartus Prime)
-
-- Open `quartus/cpu_project.qpf` for the **Dynamic Branch Prediction** build (`ENABLE_DYNAMIC_BP = true`).
-- Open `quartus_static/cpu_project.qpf` for the **Static Branch Prediction** build (`ENABLE_DYNAMIC_BP = false`).
 
 ---
 

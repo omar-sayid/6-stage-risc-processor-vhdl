@@ -138,7 +138,7 @@ do simulation/run.do simulation/my_test.mem 00000005
 
 ## Team 10
 
-Abanoub Ashraf Ata
-Ibrahim Mohamed Rizk
-Beshoy Mores Tqawi
-Omar Sayed Mohamed
+- Abanoub Ashraf Ata
+- Ibrahim Mohamed Rizk
+- Beshoy Mores Tqawi
+- Omar Sayed Mohamed

@@ -138,7 +138,7 @@ do simulation/run.do simulation/my_test.mem 00000005
 
 ## Team 10
 
-- إبراهيم محمد رزق عبدالحافظ — `91250010`
-- أبانوب أشرف عطا عازر — `91250005`
-- عمر سيد محمد محمد — `91250459`
-- بيشوي موريس تقاوي — `91250171`
+Abanoub Ashraf Ata
+Ibrahim Mohamed Rizk
+Beshoy Mores Tqawi
+Omar Sayed Mohamed
